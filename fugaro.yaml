@@ -1,6 +1,6 @@
 version: 1
-project: fugaro
-gcp_project: fugaro-dev
+project: sandbox
+gcp_project: fugaro-sandbox
 git: { provider: github, base_branch: main }
 agent:
   review_rounds: 1
