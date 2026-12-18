@@ -8,5 +8,4 @@ agent:
 workflows:
   web:
     commands: { build: ["node --check test.js"], test: ["node test.js"] }
-    image_name: sandbox-web-gh
     timeouts: { total: 20m, stage: 10m, verify: 5m, finalize_reserve: 3m }
