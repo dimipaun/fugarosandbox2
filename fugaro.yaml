@@ -1,6 +1,6 @@
 version: 2
-project: sandbox
-gcp_project: fugaro-sandbox
+project: check1590
+gcp_project: fugaro-check1590
 git: { provider: github, base_branch: main }
 agent:
   review_rounds: 1
