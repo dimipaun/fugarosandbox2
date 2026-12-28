@@ -11,5 +11,5 @@ workflows:
     cache:
       - key: ["chk1131.key"]
         paths: ["~/.chk1131"]
-        warm: ["mkdir -p ~/.chk1131 && date > ~/.chk1131/warmed"]
+        warm: ["exit 1"]
     timeouts: { total: 20m, stage: 10m, verify: 5m, finalize_reserve: 3m }
