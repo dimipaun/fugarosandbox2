@@ -1,0 +1,11 @@
+kill before /proc/vmstat 0
+kill before /sys/fs/cgroup/memory.events -
+kill before /sys/fs/cgroup/memory/memory.oom_control 0
+peak before /sys/fs/cgroup/memory.peak -
+peak before /sys/fs/cgroup/memory/memory.max_usage_in_bytes 469680128
+child 137
+kill after /proc/vmstat 1
+kill after /sys/fs/cgroup/memory.events -
+kill after /sys/fs/cgroup/memory/memory.oom_control 1
+peak after /sys/fs/cgroup/memory.peak -
+peak after /sys/fs/cgroup/memory/memory.max_usage_in_bytes 8088313856
