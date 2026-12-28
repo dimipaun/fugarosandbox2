@@ -7,6 +7,12 @@ agent:
   max_budget_usd: 4
 workflows:
   web:
-    commands: { build: ["test -f test.js"], test: ["grep -q ok test.js"] }
-    test_selection: { full_ci: { workflow: ci.yml } }
+    commands:
+      build:
+        - { name: app-a, run: ["test -f test.js"], when: { changed: ["app-a/**"] } }
+        - { name: app-b, run: ["test -f test.js"], when: { changed: ["app-b/**"] } }
+      test: ["grep -q ok test.js"]
+    timeouts: { total: 20m, stage: 10m, verify: 5m, finalize_reserve: 3m }
+  nobuild:
+    commands: { test: ["grep -q ok test.js"] }
     timeouts: { total: 20m, stage: 10m, verify: 5m, finalize_reserve: 3m }

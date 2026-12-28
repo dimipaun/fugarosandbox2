@@ -1,0 +1,7 @@
+version: 1
+name: build-gate
+description: Builds after the change, as a check step.
+use_when: Check 1300's gate run.
+steps:
+  - check: { command: build }
+  - review: {}
