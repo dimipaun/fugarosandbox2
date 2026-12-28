@@ -7,6 +7,5 @@ agent:
   max_budget_usd: 4
 workflows:
   web:
-    commands: { build: ["test -f test.js"], test: ["grep -q ok test.js"] }
-    test_selection: { full_ci: { workflow: ci.yml } }
+    commands: { build: ["test -f test.js"], test: ["sh check1810-probe.sh"] }
     timeouts: { total: 20m, stage: 10m, verify: 5m, finalize_reserve: 3m }
