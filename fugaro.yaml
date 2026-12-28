@@ -7,6 +7,13 @@ agent:
   max_budget_usd: 4
 workflows:
   web:
-    commands: { build: ["test -f test.js"], test: ["grep -q ok test.js"] }
-    test_selection: { full_ci: { workflow: ci.yml } }
+    commands:
+      build: ["test -f test.js"]
+      test:
+        - { name: app-a, run: ["mkdir -p .cache-a && date > .cache-a/stamp"], when: { changed: ["app-a/**"] } }
+        - { name: app-b, run: ["mkdir -p .cache-b && date > .cache-b/stamp"], when: { changed: ["app-b/**"] } }
+        - { name: flagged, run: ["grep -q ok test.js"], when: { env: ["CHK1130_FLAG"] } }
+    cache:
+      - { key: ["app-a/key"], paths: [".cache-a"], shards: [app-a] }
+      - { key: ["app-b/key"], paths: [".cache-b"], shards: [app-b] }
     timeouts: { total: 20m, stage: 10m, verify: 5m, finalize_reserve: 3m }
