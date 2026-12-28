@@ -8,5 +8,8 @@ agent:
 workflows:
   web:
     commands: { build: ["test -f test.js"], test: ["grep -q ok test.js"] }
-    test_selection: { full_ci: { workflow: ci.yml } }
+    cache:
+      - key: ["chk1131.key"]
+        paths: ["~/.chk1131"]
+        warm: ["mkdir -p ~/.chk1131 && date > ~/.chk1131/warmed"]
     timeouts: { total: 20m, stage: 10m, verify: 5m, finalize_reserve: 3m }
