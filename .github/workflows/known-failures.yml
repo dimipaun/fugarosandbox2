@@ -1,0 +1,11 @@
+name: known-failures
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh known.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: fugaro-junit-all, path: junit.xml }
