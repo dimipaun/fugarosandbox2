@@ -9,8 +9,12 @@ workflows:
   web:
     commands:
       build:
-        - { name: app-a, run: ["test -f test.js"], when: { changed: ["app-a/**"] } }
-        - { name: app-b, run: ["test -f test.js"], when: { changed: ["app-b/**"] } }
+        - name: app-a
+          run: ["test -f test.js"]
+          when: { changed: ["app-a/**"] }
+        - name: app-b
+          run: ["test -f test.js"]
+          when: { changed: ["app-b/**"] }
       test: ["grep -q ok test.js"]
     timeouts: { total: 20m, stage: 10m, verify: 5m, finalize_reserve: 3m }
   nobuild:
