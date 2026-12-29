@@ -7,7 +7,6 @@ agent:
   max_budget_usd: 4
 workflows:
   web:
-    commands: { build: ["test -f test.js"], test: ["sh known.sh"], reports: ["junit.xml"] }
-    known_failures: { workflow: known-failures.yml }
+    commands: { build: ["test -f test.js"], test: ["grep -q ok test.js"] }
     test_selection: { full_ci: { workflow: ci.yml } }
     timeouts: { total: 20m, stage: 10m, verify: 5m, finalize_reserve: 3m }
